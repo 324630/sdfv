@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهندس محمد النبهان - مبرمج ومطور ويب محترف</title>
+    <meta name="description" content="محمد النبهان هو مهندس IT متخصص في تطوير الويب وتصميم التطبيقات. اكتشف خدماتي البرمجية وانضم إلى قائمة العملاء السعداء.">
+    <meta name="keywords" content="محمد النبهان, النبهان, برمجة, تطوير ويب, تصميم مواقع, هندسة, برمجيات, تطبيقات, مبرمج, مبرمج سوري, مبرمج عربي, IT, مهندس برمجيات">
+    <meta name="author" content="المهندس محمد النبهان">
+    
+    <!-- React and Babel for dynamic features -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e6d2aa;
+            --accent-color: #8b4513;
+            --text-dark: #333;
+            --text-light: #f5f5f5;
+            --background: #f9f5eb;
+            --card-bg: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --success-color: #27ae60;
+            --warning-color: #e67e22;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #1a1a2e;
+            --secondary-color: #4a3c2a;
+            --accent-color: #a8865d;
+            --text-dark: #e0e0e0;
+            --text-light: #f0f0f0;
+            --background: #121212;
+            --card-bg: #1e1e1e;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: var(--transition);
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Improved Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), #1a1a2e);
+            color: var(--text-light);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+            margin-left: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 1rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--secondary-color);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+
+        /* Hero Section Improvements */
+        .hero {
+            padding: 8rem 5% 5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.85)), url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            padding: 2rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        /* Profile Image */
+        .profile-img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 8px solid var(--secondary-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            background: linear-gradient(45deg, #8b4513, #a86a3d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            animation: fadeInUp 1.4s ease;
+        }
+        
+        .btn:hover {
+            background: #d4bf91;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 6rem 5%;
+            background-color: var(--card-bg);
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .timeline {
+            margin-top: 3rem;
+            position: relative;
+            padding-right: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+            padding-right: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-color);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+            background-color: var(--background);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            border: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow-color);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-content {
+            padding: 2rem;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        /* Subscription Section */
+        .subscription {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--primary-color), #1a1a2e);
+            color: var(--text-light);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        
+        .form-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.2);
+        }
+        
+        /* Premium Video Section */
+        .premium-video {
+            padding: 6rem 5%;
+            background-color: var(--card-bg);
+        }
+        
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--background);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        
+        .video-header {
+            background: linear-gradient(135deg, var(--primary-color), #1a1a2e);
+            color: var(--text-light);
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .video-content {
+            padding: 2rem;
+        }
+        
+        .video-placeholder {
+            background-color: #000;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .video-placeholder img {
+            width: 100%;
+            height: auto;
+            opacity: 0.7;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .video-lock-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .payment-form {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .wallet-info {
+            background: rgba(139, 69, 19, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .wallet-info h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .wallet-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            direction: ltr;
+            display: block;
+            margin: 0.5rem 0;
+        }
+        
+        .payment-status {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+        
+        .payment-success {
+            background-color: rgba(39, 174, 96, 0.2);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+        
+        .payment-error {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 2rem;
+            padding: 0 1.5rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            margin-right: 1rem;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Login Modal */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-content {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 20px var(--shadow-color);
+        }
+        
+        .login-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            padding: 6rem 5% 3rem;
+            background-color: var(--card-bg);
+            min-height: 100vh;
+        }
+        
+        .clients-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background-color: var(--card-bg);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .clients-table th, 
+        .clients-table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .clients-table th {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .clients-table tr:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+        
+        /* IT Gallery Section */
+        .gallery {
+            padding: 6rem 5%;
+            background-color: var(--background);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 200px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow-color);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* C++ Wiki Section */
+        .wiki-section {
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .wiki-content {
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: var(--background);
+        }
+        
+        /* Improved Video Box */
+        .video-box {
+            background: linear-gradient(135deg, var(--primary-color), #1a1a2e);
+            padding: 2rem;
+            border-radius: 15px;
+            color: var(--text-light);
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem;
+            }
+            
+            .hero {
+                padding-top: 10rem;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .profile-img {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .theme-toggle {
+                margin-top: 1rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .video-box {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+    
+<body>
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <div class="logo">
+            م. محمد <span>النبهان</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">نبذة عني</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#gallery">معرض الأعمال</a></li>
+            <li><a href="#premium-video">الفيديو المميز</a></li>
+            <li><a href="#subscription">التسجيل</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+            <li><a href="#" id="admin-login-link">لوحة التحكم</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>المهندس <span class="highlight">محمد نضال النبهان</span></h1>
+            <p>مطور ومبرمج محترف متخصص في إنشاء حلول برمجية مبتكرة تلبي احتياجات عملك وتتفوق على توقعاتك.</p>
+            <a href="#subscription" class="btn">انضم إلينا الآن</a>
+            <a href="#about" class="btn btn-secondary">تعرف عليّ أكثر</a>
+        </div>
+        <div class="hero-image">
+            <div class="profile-img">
+                <!-- سيتم استبدال هذا بمكون React ديناميكي -->
+                <div id="https://www.facebook.com/share/p/1BPu8oq2F5/">
+                    <img src="C:\Users\user\Desktop\photo_2025-08-28_13-40-20.jpg" alt="غير متاح"
+                    title="هندسة">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نبذة عني -->
+    <section class="about" id="about">
+        <h2 class="section-title">نبذة عني</h2>
+        <div class="about-content reveal">
+            <div class="about-text">
+                <h3>من أنا؟</h3>
+                <p>أنا <span class="highlight">محمد نضال النبهان</span>، مهندس ومبرمج متخصص في مجال تكنولوجيا المعلومات. شغفي بالبرمجة بدأ منذ الصغر، وتطور عبر السنين ليشمل مختلف مجالات التكنولوجيا والبرمجة.</p>
+                
+                <h3>رحلتي التعليمية</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date"></div>
+                        <div class="timeline-content">
+                            <h4>طالب في هندسة المعلوماتية</h4>
+                            <p>أدرس في الجامعة الوطنية الخاصة، ولدي شغف كبير لبرمجة الويب وتطوير التطبيقات.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date"> </div>
+                        <div class="timeline-content">
+                            <h4>التخصص في تطوير الويب</h4>
+                            <p>عملت على تطوير مهاراتي في مجال تطوير الويب وتصميم تطبيقات الهاتف المحمول.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date"></div>
+                        <div class="timeline-content">
+                            <h4>العمل الحر وتطوير المشاريع</h4>
+                            <p>أعمل كمطور مستقل وأشارك في العديد من المشاريع البرمجية المتنوعة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>شغفي بالبرمجة</h3>
+                <p>أؤمن بأن البرمجة هي لغة العصر، وهي الوسيلة الأقوى لتحويل الأفكار إلى واقع ملموس. أسعى دائماً لتطوير مهاراتي الفكرية والمنطقية لمواكبة أحدث التقنيات في عالم البرمجة.</p>
+                
+                <h3>هدفي</h3>
+                <p>هدفي هو مساعدتك في حل أي مشكلة برمجية تواجهك، وتقديم الحلول المبتكرة التي تلبي احتياجاتك وتتفوق على توقعاتك.</p>
+                
+                <a href="#subscription" class="btn">تواصل معي الآن</a>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="برمجة وتطوير">
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الخدمات -->
+    <section class="services" id="services">
+        <h2 class="section-title">خدماتنا</h2>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>تطوير الويب</h3>
+                    <p>تصميم وتطوير مواقع ويب متجاوبة وسريعة باستخدام أحدث التقنيات والأطر البرمجية.</p>
+                </div>
+            </div>
+    
+            <div class="service-card reveal">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>تطبيقات الجوال</h3>
+                    <p>بناء تطبيقات جوال مبتكرة لأنظمة iOS و Android تلبي احتياجات المستخدمين الحديثة.</p>
+                </div>
+            </div>
+    
+            <div class="service-card reveal">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>قواعد البيانات</h3>
+                    <p>تصميم وإدارة قواعد البيانات بكفاءة عالية لضمان أداء مثالي وسرعة في الوصول إلى البيانات.</p>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>تصميم واجهات المستخدم</h3>
+                    <p>تصميم واجهات مستخدم جذابة وسهلة الاستخدام تعزز تجربة المستخدم وتحقق أهدافك.</p>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>استضافة وصيانة المواقع</h3>
+                    <p>تقديم حلول استضافة موثوقة مع خدمات صيانة دورية لضمان استمرارية عمل موقعك.</p>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>تحسين محركات البحث</h3>
+                    <p>تحسين موقعك لمحركات البحث لزيادة ظهورك وجذب المزيد من الزبائن المحتملين.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- معرض الأعمال -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">معرض الأعمال</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="مشروع برمجة">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="تطوير ويب">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="تصميم واجهات">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1550439062-609e1531270e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="قواعد بيانات">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="تطبيقات جوال">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="استضافة مواقع">
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم الفيديو المميز -->
+    <section class="premium-video" id="premium-video">
+        <h2 class="section-title">فيديوهات تعليمية مميزة</h2>
+        <div class="video-container reveal">
+            <div class="video-header">
+                <h3>فيديو تعليمي حصري: أساسيات البرمجة المتقدمة</h3>
+                <p>شاهد هذا الفيديو الحصري بمقابل 2$ فقط لمرة واحدة ومشاهدة مدى الحياة</p>
+            </div>
+            <div class="video-content">
+                <div class="video-box">
+                    <h3>تعلم لغة C++ من الصفر إلى الاحتراف</h3>
+                    <p>في هذا الفيديو الشامل، سنتعلم معًا أساسيات لغة C++ القوية والتي تعد من أهم لغات البرمجة في العالم.</p>
+                    
+                    <div class="wiki-section">
+                        <h4>مقدمة عن لغة C++</h4>
+                        <div class="wiki-content">
+                            <p><strong>سي++</strong> (تنطق: سي بلس بلس) هي لغة برمجة كائنية، متعددة الأنماط البرمجية، مصرفة، سكونية الأنماط. وتضم العديد من ميزات لغات البرمجة عالية المستوى ومنخفضة المستوى.</p>
+                            <p>ابتكرها بيارن ستروستروب في مختبرات بل كتطوير للغة سي. وتضيف عليها among other things البرمجة كائنية التوجه. تعتبر واحدة من أكثر لغات البرمجة شيوعاً وقد استخدمت على نطاق واسع في بناء أنظمة التشغيل والتعامل مع البنية الصلبة للحاسوب.</p>
+                            <p>أهم مميزات لغة C++:</p>
+                            <ul>
+                                <li>سرعة التنفيذ</li>
+                                <li>البرمجة الكائنية (OOP)</li>
+                                <li>المرونة والسيطرة على الموارد</li>
+                                <li>مكتبات قياسية غنية</li>
+                                <li>التوافق مع لغة C</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-placeholder">
+                    <img src="https://img.youtube.com/vi/35qTqtpQMxg/maxresdefault.jpg" alt="فيديو تعليمي">
+                    <div class="video-overlay" id="video-overlay">
+                        <i class="fas fa-lock video-lock-icon"></i>
+                        <h3>هذا الفيديو محمي</h3>
+                        <p>يرجى إتمام عملية الدفع لمشاهدة هذا الفيديو الحصري</p>
+                        <p class="highlight">السعر: 2$ فقط لمرة واحدة</p>
+                    </div>
+                </div>
+                
+                <!-- سيتم استبدال هذا بمكون React ديناميكي -->
+                <div id="payment-component"></div>
+                
+                <div id="video-player" style="display: none;">
+                    <div class="video-container">
+                        <iframe width="100%" height="500" src="about:blank" frameborder="0" allowfullscreen id="youtube-frame"></iframe>
+                    </div>
+                    <div class="access-info">
+                        <p>يمكنك الآن مشاهدة هذا الفيديو في أي وقت باستخدام كلمة المرور التي اخترتها</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم بيانات المشترك -->
+    <section class="subscription" id="subscription">
+        <div class="form-container reveal">
+            <h2 class="form-title">انضم إلى قائمة المشتركين</h2>
+            <!-- سيتم استبدال هذا بمكون React ديناميكي -->
+            <div id="subscription-component"></div>
+        </div>
+    </section>
+    
+    <!-- الفوتر -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن المهندس</h3>
+                <p>محمد نضال النبهان، مهندس ومبرمج محترف يمتلك خبرة واسعة في مجال تطوير البرمجيات وتصميم الويب.</p>
+            </div>
+    
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <p>البريد: mhmd2577@gmail.com</p>
+                <p>الهاتف: 0931751336+</p>
+            </div>
+    
+            <div class="footer-section">
+                <h3>تابعنا</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/1BXUEx8YMu/" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/mhmdnbhan2023?igsh=Z2s0aXJzMXdvbzln" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    
+        <div class="copyright">
+            <p>جميع الحقوق محفوظة &copy; 2023 | المهندس محمد نضال النبهان</p>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div class="login-modal" id="login-modal">
+        <div class="login-content">
+            <h2 class="login-title">تسجيل الدخول</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">دخول</button>
+                <button type="button" class="btn" id="close-login" style="background: #ccc; color: #333; margin-right: 10px;">إلغاء</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <section class="admin-panel" id="admin-panel">
+        <h2 class="section-title">لوحة تحكم المدير</h2>
+        <div class="clients-list">
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>الإجراءات</th>
+                        <th>التاريخ</th>
+                        <th>الاسم</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>الهاتف</th>
+                        <th>الخدمة</th>
+                        <th>الرسالة</th>
+                    </tr>
+                </thead>
+                <tbody id="clients-table-body">
+                    <!-- سيتم ملء هذا الجدول بالبيانات من قاعدة البيانات -->
+                </tbody>
+            </table>
+        </div>
+        
+        <h3 class="section-title" style="margin-top: 3rem;">مشتركو الفيديو المميز</h3>
+        <div class="clients-list">
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>الإجراءات</th>
+                        <th>تاريخ الاشتراك</th>
+                        <th>رقم المحفظة</th>
+                        <th>كلمة المرور</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="video-clients-table-body">
+                    <!-- سيتم ملء هذا الجدول بالبيانات من قاعدة البيانات -->
+                </tbody>
+            </table>
+        </div>
+        <button class="btn" id="logout-btn" style="margin-top: 20px;">تسجيل الخروج</button>
+    </section>
+
+    <!-- React Components will be rendered here -->
+    <script type="text/babel">
+        // Profile Image Component
+        const ProfileImage = () => {
+            const [imageLoaded, setImageLoaded] = React.useState(false);
+            
+            React.useEffect(() => {
+                // محاكاة تحميل الصورة
+                const timer = setTimeout(() => {
+                    setImageLoaded(true);
+                }, 1000);
+                
+                return () => clearTimeout(timer);
+            }, []);
+            
+            return (
+                <div style={{width: '100%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+                    {imageLoaded ? (
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="المهندس محمد النبهان" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+                    ) : (
+                        <div style={{textAlign: 'center', color: 'white'}}>
+                            <i className="fas fa-user-circle" style={{fontSize: '5rem', marginBottom: '1rem'}}></i>
+                            <p>المهندس محمد النبهان</p>
+                            <p>مطور ومبرمج ويب</p>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // Payment Form Component
+        const PaymentForm = () => {
+            const [userWallet, setUserWallet] = React.useState('');
+            const [accessPassword, setAccessPassword] = React.useState('');
+            const [confirmPassword, setConfirmPassword] = React.useState('');
+            const [paymentStatus, setPaymentStatus] = React.useState({message: '', type: ''});
+            
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                
+                if (accessPassword !== confirmPassword) {
+                    setPaymentStatus({message: 'كلمتا المرور غير متطابقتين', type: 'error'});
+                    return;
+                }
+                
+                // محاكاة عملية الدفع
+                setPaymentStatus({message: 'جاري معالجة طلبك...', type: 'processing'});
+                
+                setTimeout(() => {
+                    setPaymentStatus({message: 'شكراً لك! تم استلام طلبك بنجاح. بعد التحقق من التحويل، سيتم تفعيل حسابك لمشاهدة الفيديو.', type: 'success'});
+                    
+                    // حفظ كلمة المرور محلياً
+                    localStorage.setItem('videoAccessPassword', accessPassword);
+                    
+                    // إخفاء النموذج بعد 3 ثوانٍ
+                    setTimeout(() => {
+                        document.getElementById('payment-form').style.display = 'none';
+                        document.getElementById('video-player').style.display = 'block';
+                        document.getElementById('youtube-frame').src = "https://www.youtube.com/embed/35qTqtpQMxg?autoplay=1";
+                    }, 3000);
+                }, 2000);
+            };
+            
+            return (
+                <div className="payment-form" id="payment-form">
+                    <div className="wallet-info">
+                        <h4>لإتمام عملية الدفع</h4>
+                        <p>يرجى تحويل مبلغ 2$ إلى المحفظة الإلكترونية التالية:</p>
+                        <span className="wallet-number">62447705</span>
+                        <p>ثم أدخل كلمة المرور التي ستستخدمها لمشاهدة الفيديو في أي وقت</p>
+                    </div>
+                    
+                    <form onSubmit={handleSubmit}>
+                        <div className="form-group">
+                            <label htmlFor="user-wallet">رقم محفظتك (للتأكد من التحويل)</label>
+                            <input 
+                                type="text" 
+                                id="user-wallet" 
+                                value={userWallet}
+                                onChange={(e) => setUserWallet(e.target.value)}
+                                required 
+                                placeholder="أدخل رقم محفظتك" 
+                            />
+                        </div>
+                        
+                        <div className="form-group">
+                            <label htmlFor="access-password">كلمة المرور للوصول للفيديو</label>
+                            <input 
+                                type="password" 
+                                id="access-password" 
+                                value={accessPassword}
+                                onChange={(e) => setAccessPassword(e.target.value)}
+                                required 
+                                placeholder="اختر كلمة مرور قوية" 
+                            />
+                        </div>
+                        
+                        <div className="form-group">
+                            <label htmlFor="confirm-password">تأكيد كلمة المرور</label>
+                            <input 
+                                type="password" 
+                                id="confirm-password" 
+                                value={confirmPassword}
+                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                required 
+                                placeholder="أعد إدخال كلمة المرور" 
+                            />
+                        </div>
+                        
+                        <button type="submit" className="btn">إرسال الطلب والتحقق</button>
+                    </form>
+                    
+                    {paymentStatus.message && (
+                        <div className={`payment-status ${paymentStatus.type === 'success' ? 'payment-success' : 'payment-error'}`}>
+                            {paymentStatus.message}
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // Subscription Form Component
+        const SubscriptionForm = () => {
+            const [formData, setFormData] = React.useState({
+                name: '',
+                email: '',
+                phone: '',
+                service: '',
+                message: ''
+            });
+            
+            const handleChange = (e) => {
+                setFormData({
+                    ...formData,
+                    [e.target.id]: e.target.value
+                });
+            };
+            
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                
+                // محاكاة إرسال النموذج
+                alert('شكراً لك! تم استلام معلوماتك بنجاح وسنتواصل معك قريباً.');
+                
+                // إعادة تعيين النموذج
+                setFormData({
+                    name: '',
+                    email: '',
+                    phone: '',
+                    service: '',
+                    message: ''
+                });
+            };
+            
+            return (
+                <form id="subscription-form" onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label htmlFor="name">الاسم الكامل</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            value={formData.name}
+                            onChange={handleChange}
+                            required 
+                        />
+                    </div>
+        
+                    <div className="form-group">
+                        <label htmlFor="email">البريد الإلكتروني</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            value={formData.email}
+                            onChange={handleChange}
+                            required 
+                        />
+                    </div>
+        
+                    <div className="form-group">
+                        <label htmlFor="phone">رقم الهاتف</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            value={formData.phone}
+                            onChange={handleChange}
+                        />
+                    </div>
+        
+                    <div className="form-group">
+                        <label htmlFor="service">نوع الخدمة المطلوبة</label>
+                        <select 
+                            id="service" 
+                            value={formData.service}
+                            onChange={handleChange}
+                            className="form-control"
+                        >
+                            <option value="">اختر الخدمة</option>
+                            <option value="web">تطوير مواقع ويب</option>
+                            <option value="mobile">تطبيقات الجوال</option>
+                            <option value="database">قواعد البيانات</option>
+                            <option value="design">تصميم واجهات</option>
+                            <option value="seo">تحسين محركات البحث</option>
+                            <option value="other">خدمة أخرى</option>
+                        </select>
+                    </div>
+        
+                    <div className="form-group">
+                        <label htmlFor="message">رسالتك</label>
+                        <textarea 
+                            id="message" 
+                            rows="4"
+                            value={formData.message}
+                            onChange={handleChange}
+                        ></textarea>
+                    </div>
+        
+                    <button type="submit" className="btn">إرسال الطلب</button>
+                </form>
+            );
+        };
+
+        // Render React Components
+        ReactDOM.render(<ProfileImage />, document.getElementById('profile-image-container'));
+        ReactDOM.render(<PaymentForm />, document.getElementById('payment-component'));
+        ReactDOM.render(<SubscriptionForm />, document.getElementById('subscription-component'));
+    </script>
+
+    <script>
+        // تأثير الظهور عند التمرير
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // تهيئة التأثير عند تحميل الصفحة
+        window.addEventListener('load', function () {
+            reveal();
+
+            // تأثير كتابة النص في الهيرو
+            const text = "مطور ومبرمج محترف متخصص في إنشاء حلول برمجية مبتكرة تلبي احتياجات عملك وتتفوق على توقعاتك.";
+            const heroText = document.querySelector('.hero p');
+
+            if (heroText && !heroText.dataset.animated) {
+                heroText.dataset.animated = true;
+                heroText.textContent = "";
+                let i = 0;
+                const typeWriter = () => {
+                    if (i < text.length) {
+                        heroText.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 50);
+                    }
+                };
+                typeWriter();
+            }
+        });
+
+        // إعداد قاعدة البيانات المحلية
+        let db;
+        const DB_NAME = 'ClientsDB';
+        const DB_VERSION = 3;
+        const STORE_NAME = 'clients';
+        const VIDEO_STORE_NAME = 'videoClients';
+
+        function initDatabase() {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+            request.onerror = (event) => {
+                console.error('فشل في فتح قاعدة البيانات', event);
+            };
+
+            request.onsuccess = (event) => {
+                db = event.target.result;
+                console.log('تم فتح قاعدة البيانات بنجاح');
+                loadClientsData();
+                checkVideoAccess();
+            };
+
+            request.onupgradeneeded = (event) => {
+                db = event.target.result;
+                
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    const objectStore = db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                    objectStore.createIndex('name', 'name', { unique: false });
+                    objectStore.createIndex('email', 'email', { unique: false });
+                    objectStore.createIndex('phone', 'phone', { unique: false });
+                    objectStore.createIndex('service', 'service', { unique: false });
+                    objectStore.createIndex('message', 'message', { unique: false });
+                    objectStore.createIndex('date', 'date', { unique: false });
+                }
+                
+                if (!db.objectStoreNames.contains(VIDEO_STORE_NAME)) {
+                    const videoStore = db.createObjectStore(VIDEO_STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                    videoStore.createIndex('userWallet', 'userWallet', { unique: false });
+                    videoStore.createIndex('accessPassword', 'accessPassword', { unique: false });
+                    videoStore.createIndex('date', 'date', { unique: false });
+                    videoStore.createIndex('status', 'status', { unique: false });
+                }
+            };
+        }
+
+        // إضافة عميل جديد إلى قاعدة البيانات
+        function addClient(clientData) {
+            if (!db) {
+                console.error('قاعدة البيانات غير متاحة');
+                return;
+            }
+
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            
+            clientData.date = new Date().toLocaleString('ar-SA');
+            
+            const request = objectStore.add(clientData);
+
+            request.onsuccess = () => {
+                console.log('تم إضافة العميل بنجاح');
+                
+                if (document.getElementById('admin-panel').style.display === 'block') {
+                    loadClientsData();
+                }
+            };
+
+            request.onerror = (event) => {
+                console.error('فشل في إضافة العميل', event);
+            };
+        }
+
+        // إضافة مشترك فيديو إلى قاعدة البيانات
+        function addVideoClient(videoClientData) {
+            if (!db) {
+                console.error('قاعدة البيانات غير متاحة');
+                return false;
+            }
+
+            const transaction = db.transaction([VIDEO_STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(VIDEO_STORE_NAME);
+            
+            videoClientData.date = new Date().toLocaleString('ar-SA');
+            videoClientData.status = "معلق";
+            
+            const request = objectStore.add(videoClientData);
+
+            return new Promise((resolve, reject) => {
+                request.onsuccess = () => {
+                    console.log('تم إضافة مشترك الفيديو بنجاح');
+                    resolve(true);
+                    
+                    if (document.getElementById('admin-panel').style.display === 'block') {
+                        loadVideoClientsData();
+                    }
+                };
+
+                request.onerror = (event) => {
+                    console.error('فشل في إضافة مشترك الفيديو', event);
+                    reject(false);
+                };
+            });
+        }
+
+        // التحقق من صلاحية مشاهدة الفيديو
+        function checkVideoAccess() {
+            const savedPassword = localStorage.getItem('videoAccessPassword');
+            if (savedPassword) {
+                showVideo();
+            }
+        }
+
+        // عرض الفيديو
+        function showVideo() {
+            document.getElementById('video-overlay').style.display = 'none';
+            document.getElementById('payment-form').style.display = 'none';
+            document.getElementById('video-player').style.display = 'block';
+            document.getElementById('youtube-frame').src = "https://www.youtube.com/embed/35qTqtpQMxg?autoplay=1";
+        }
+
+        // حذف عميل من قاعدة البيانات
+        function deleteClient(id) {
+            if (!db) {
+                console.error('قاعدة البيانات غير متاحة');
+                return;
+            }
+
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.delete(parseInt(id));
+
+            request.onsuccess = () => {
+                console.log('تم حذف العميل بنجاح');
+                loadClientsData();
+            };
+
+            request.onerror = (event) => {
+                console.error('فشل في حذف العميل', event);
+            };
+        }
+
+        // حذف مشترك فيديو من قاعدة البيانات
+        function deleteVideoClient(id) {
+            if (!db) {
+                console.error('قاعدة البيانات غير متاحة');
+                return;
+            }
+
+            const transaction = db.transaction([VIDEO_STORE_NAME], 'readwrite');
+            const objectStore = transaction.objectStore(VIDEO_STORE_NAME);
+            const request = objectStore.delete(parseInt(id));
+
+            request.onsuccess = () => {
+                console.log('تم حذف مشترك الفيديو بنجاح');
+                loadVideoClientsData();
+            };
+
+            request.onerror = (event) => {
+                console.error('فشل في حذف مشترك الفيديو', event);
+            };
+        }
+
+        // تحميل بيانات العملاء لعرضها في لوحة التحكم
+        function loadClientsData() {
+            if (!db) {
+                console.error('قاعدة البيانات غير متاحة');
+                return;
+            }
+
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const objectStore = transaction.objectStore(STORE_NAME);
+            const request = objectStore.getAll();
+
+            request.onsuccess = (event) => {
+                const clients = event.target.result;
+                const tableBody = document.getElementById('clients-table-body');
+                
+                tableBody.innerHTML = '';
+                
+                clients.forEach(client => {
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>
+                            <button class="delete-btn" data-id="${client.id}">حذف</button>
+                        </td>
+                        <td>${client.date}</td>
+                        <td>${client.name}</td>
+                        <td>${client.email}</td>
+                        <td>${client.phone || 'غير متوفر'}</td>
+                        <td>${client.service || 'غير محدد'}</td>
+                        <td>${client.message || 'لا توجد رسالة'}</td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        if (confirm('هل أنت متأكد من أنك تريد حذف هذا العميل؟')) {
+                            deleteClient(id);
+                        }
+                    });
+                });
+            };
+
+            request.onerror = (event) => {
+                console.error('فشل في تحميل بيانات العملاء', event);
+            };
+        }
+
+        // تحميل بيانات مشتركي الفيديو لعرضها في لوحة التحكم
+        function loadVideoClientsData() {
+            if (!db) {
+                console.error('قاعدة البيانات غير متاحة');
+                return;
+            }
+
+            const transaction = db.transaction([VIDEO_STORE_NAME], 'readonly');
+            const objectStore = transaction.objectStore(VIDEO_STORE_NAME);
+            const request = objectStore.getAll();
+
+            request.onsuccess = (event) => {
+                const videoClients = event.target.result;
+                const tableBody = document.getElementById('video-clients-table-body');
+                
+                tableBody.innerHTML = '';
+                
+                videoClients.forEach(client => {
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>
+                            <button class="delete-btn" data-video-id="${client.id}">حذف</button>
+                        </td>
+                        <td>${client.date}</td>
+                        <td>${client.userWallet}</td>
+                        <td>${client.accessPassword}</td>
+                        <td>${client.status || 'معلق'}</td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+
+                document.querySelectorAll('.delete-btn[data-video-id]').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-video-id');
+                        if (confirm('هل أنت متأكد من أنك تريد حذف هذا المشترك؟')) {
+                            deleteVideoClient(id);
+                        }
+                    });
+                });
+            };
+
+            request.onerror = (event) => {
+                console.error('فشل في تحميل بيانات مشتركي الفيديو', event);
+            };
+        }
+
+        // إدارة الوضع الليلي/النهاري
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                localStorage.setItem('darkMode', null);
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        // إدارة لوحة التحكم وتسجيل الدخول
+        const adminLoginLink = document.getElementById('admin-login-link');
+        const loginModal = document.getElementById('login-modal');
+        const closeLoginBtn = document.getElementById('close-login');
+        const loginForm = document.getElementById('login-form');
+        const adminPanel = document.getElementById('admin-panel');
+        const logoutBtn = document.getElementById('logout-btn');
+        
+        const adminCredentials = {
+            username: 'محمد النبهان',
+            password: 'mhmd2577'
+        };
+        
+        adminLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'flex';
+        });
+        
+        closeLoginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+        
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                loginModal.style.display = 'none';
+                adminPanel.style.display = 'block';
+                
+                loadClientsData();
+                loadVideoClientsData();
+                
+                document.getElementById('home').style.display = 'none';
+                document.getElementById('about').style.display = 'none';
+                document.getElementById('services').style.display = 'none';
+                document.getElementById('gallery').style.display = 'none';
+                document.getElementById('premium-video').style.display = 'none';
+                document.getElementById('subscription').style.display = 'none';
+                document.getElementById('contact').style.display = 'none';
+                
+                document.querySelector('.navbar').style.display = 'none';
+            } else {
+                alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+            }
+        });
+        
+        logoutBtn.addEventListener('click', () => {
+            adminPanel.style.display = 'none';
+            
+            document.getElementById('home').style.display = 'flex';
+            document.getElementById('about').style.display = 'block';
+            document.getElementById('services').style.display = 'block';
+            document.getElementById('gallery').style.display = 'block';
+            document.getElementById('premium-video').style.display = 'block';
+            document.getElementById('subscription').style.display = 'block';
+            document.getElementById('contact').style.display = 'block';
+            
+            document.querySelector('.navbar').style.display = 'flex';
+        });
+
+        // تهيئة قاعدة البيانات عند تحميل الصفحة
+        initDatabase();
+    </script>
+</body>
+</html>
